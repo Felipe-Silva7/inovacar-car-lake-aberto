@@ -1,0 +1,39 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+build/
+
+# Dados pesados (base do CAR, extrações, benchmarks)
+data/raw/
+data/cache/
+*.parquet
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.zip
+
+# Claude Code (local)
+.claude/settings.local.json
