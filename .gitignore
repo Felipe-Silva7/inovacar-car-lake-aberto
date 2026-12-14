@@ -37,3 +37,8 @@ data/cache/
 
 # Claude Code (local)
 .claude/settings.local.json
+
+# Testes e artefatos locais do protótipo
+test-results/
+playwright-report/
+demo-data/

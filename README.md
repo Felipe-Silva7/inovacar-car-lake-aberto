@@ -1,5 +1,7 @@
 # CAR Lake Aberto · InovaCAR, Desafio 3
 
+[Executar o protótipo web e consultar o roteiro de demonstração](PROTOTIPO.md)
+
 > **O Sicar publica uma vez, e milhões consultam sem tocar nele.**
 
 Proposta da equipe para o **Desafio 3 do InovaCAR (Ciclo 1)**: ampliar o acesso aos dados do Cadastro Ambiental Rural (CAR) de forma interoperável, rápida, transparente e segura, sem sobrecarregar o Sicar.
