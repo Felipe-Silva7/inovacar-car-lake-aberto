@@ -87,6 +87,6 @@ O código do protótipo e do benchmark entrará neste repositório nas próximas
 
 ## Equipe
 
-- Antônio Felipe
-- Carlos Eduardo
-- Luan Paixão
+- [Antonio Felipe](https://github.com/Felipe-Silva7)
+- [Carlos Eduardo](https://github.com/cadu-farias)
+- [Luan Paixão](https://github.com/Luanhotlinebr)
