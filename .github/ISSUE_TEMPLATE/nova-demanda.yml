@@ -1,0 +1,37 @@
+name: Nova demanda
+description: Proponha uma funcionalidade, melhoria ou entrega de documentação.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: necessidade
+    attributes:
+      label: Qual problema ou necessidade motivou a demanda?
+      description: Descreva a tarefa atual e o que dificulta sua execução.
+    validations:
+      required: true
+  - type: input
+    id: publico
+    attributes:
+      label: Quem se beneficia da mudança?
+      description: Indique o perfil ou a persona e a atividade afetada.
+    validations:
+      required: true
+  - type: textarea
+    id: entrega
+    attributes:
+      label: Qual é a entrega esperada?
+      description: Descreva o resultado que deve estar disponível ao final da demanda.
+    validations:
+      required: true
+  - type: textarea
+    id: criterios-de-aceitacao
+    attributes:
+      label: Como verificar a entrega?
+      description: Liste critérios de aceitação observáveis. Para consultas, informe o filtro e o resultado esperado, se conhecidos.
+    validations:
+      required: true
+  - type: textarea
+    id: referencias
+    attributes:
+      label: Referências e dependências
+      description: Inclua links para issues relacionadas e, quando aplicável, a fonte, a versão ou data de referência e o recorte dos dados.
