@@ -1,0 +1,34 @@
+name: Relato de bug
+description: Registre uma falha reproduzível no CAR Lake Aberto.
+labels: [bug]
+body:
+  - type: textarea
+    id: comportamento-observado
+    attributes:
+      label: O que aconteceu?
+      description: Indique a tela ou etapa afetada e inclua a mensagem de erro, se houver.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducao
+    attributes:
+      label: Como reproduzir?
+      description: Liste os passos desde o estado inicial até a falha.
+    validations:
+      required: true
+  - type: textarea
+    id: comportamento-esperado
+    attributes:
+      label: Qual era o resultado esperado?
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Em qual ambiente aconteceu?
+      description: Informe, se souber, o navegador, o sistema e a versão ou commit do protótipo.
+  - type: textarea
+    id: dados-e-evidencias
+    attributes:
+      label: Dados e evidências
+      description: Para falhas com dados do CAR, informe fonte, versão ou data de referência, recorte e formato do arquivo, quando disponíveis. Inclua capturas ou logs relevantes.

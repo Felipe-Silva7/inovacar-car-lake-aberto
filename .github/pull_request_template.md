@@ -15,6 +15,7 @@
 - [ ] Os critérios de aceitação da issue foram conferidos, quando houver.
 - [ ] As verificações pertinentes foram executadas e seus resultados estão acima.
 - [ ] A documentação afetada foi atualizada.
+- [ ] O título do PR e as mensagens dos commits seguem o padrão Conventional Commits do [guia de contribuição](https://github.com/Felipe-Silva7/inovacar-car-lake-aberto/blob/main/CONTRIBUTING.md#escreva-commits-sem%C3%A2nticos).
 - [ ] Outra pessoa da equipe revisou e aprovou a mudança.
 
 <!-- Para um PR só de documentação, o modelo mais curto pode ser carregado acrescentando template=documentacao.md aos parâmetros da URL de abertura. -->
