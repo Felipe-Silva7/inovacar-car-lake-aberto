@@ -184,7 +184,7 @@ test('opera mapa esquemático e percorre apresentação com tela cheia', async (
   await expect(page.getByRole('heading', { name: 'Workflow de dados' })).toBeVisible();
 });
 
-test('importa GeoPackage de perímetros e volta ao estado vazio', async ({ page }) => {
+test('preserva perímetros válidos com vértices repetidos na importação de GeoPackage', async ({ page }) => {
   const SQL = await initSqlJs();
   const db = new SQL.Database();
   db.run(`PRAGMA application_id = 1196444487;
@@ -195,12 +195,17 @@ test('importa GeoPackage de perímetros e volta ao estado vazio', async ({ page 
     INSERT INTO gpkg_geometry_columns VALUES ('area_imovel', 'geom', 4326, 'MULTIPOLYGON');
     INSERT INTO gpkg_spatial_ref_sys VALUES (4326, 'unused registered CRS', 'EPSG', 4326);
     CREATE TABLE area_imovel (cod_imovel TEXT, uf TEXT, municipio TEXT, area DOUBLE, geom BLOB);`);
-  const ring = [[-41.80, -4.27], [-41.79, -4.27], [-41.79, -4.26], [-41.80, -4.26], [-41.80, -4.27]];
+  const ring = [[-41.80, -4.27], [-41.79, -4.27], [-41.79, -4.27], [-41.79, -4.26], [-41.80, -4.26], [-41.80, -4.27]];
+  const crossingRing = [[-41.80, -4.27], [-41.78, -4.25], [-41.80, -4.25], [-41.79, -4.27], [-41.80, -4.27]];
   const geometry: Perimeter = { type: 'MultiPolygon', coordinates: [[ring]] };
-  const binary = Buffer.from(writeWkb(geometry), 'hex');
-  const gpkgGeometry = Buffer.concat([Buffer.from([0x47, 0x50, 0, 1, 0xe6, 0x10, 0, 0]), binary]);
-  db.run('INSERT INTO area_imovel VALUES (?, ?, ?, ?, ?)', ['PI-TESTE-001', 'PI', 'Piripiri', 132, gpkgGeometry]);
-  db.run('INSERT INTO area_imovel VALUES (?, ?, ?, ?, ?)', ['PI-TESTE-001', 'PI', 'Piripiri', 132, gpkgGeometry]);
+  const insert = (code: string, perimeter: Perimeter) => {
+    const binary = Buffer.from(writeWkb(perimeter), 'hex');
+    const gpkgGeometry = Buffer.concat([Buffer.from([0x47, 0x50, 0, 1, 0xe6, 0x10, 0, 0]), binary]);
+    db.run('INSERT INTO area_imovel VALUES (?, ?, ?, ?, ?)', [code, 'PI', 'Piripiri', 132, gpkgGeometry]);
+  };
+  insert('PI-TESTE-001', geometry);
+  insert('PI-TESTE-001', geometry);
+  insert('PI-TESTE-002', { type: 'MultiPolygon', coordinates: [[crossingRing]] });
   const file = Buffer.from(db.export());
   db.close();
 
@@ -222,6 +227,10 @@ test('importa GeoPackage de perímetros e volta ao estado vazio', async ({ page 
   await page.getByRole('button', { name: 'Executar consulta', exact: true }).click();
   await expect(page.getByRole('cell', { name: 'PI-TESTE-001', exact: true })).toHaveCount(1);
   await expect(page.getByRole('cell', { name: 'MultiPolygon', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'JSON', exact: true }).click();
+  expect(JSON.parse(await page.locator('.code-block').innerText())).toEqual([
+    { codigo_car: 'PI-TESTE-001', municipio: 'Piripiri', area_ha: 132, geometry },
+  ]);
 
   await go(page, 'Explorador geográfico');
   await expect(page.getByRole('button', { name: /Célula \d+ · sem cobertura/ }).first()).toBeVisible();
