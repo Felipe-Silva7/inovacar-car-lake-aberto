@@ -1,0 +1,106 @@
+{
+  "municipio": "Piripiri",
+  "codigo_ibge": "2208403",
+  "uf": "PI",
+  "data_referencia": "2026-12-17",
+  "origem": {
+    "portal": "https://consulta.car.gov.br/geoservices",
+    "tema": "Perímetros dos Imóveis",
+    "arquivo": "PI_Piripiri_AREA_IMOVEL.gpkg",
+    "bytes": 1011712,
+    "sha256": "899b0738dc1ed6c74c1f23ea8a0314a8923a0f2dcdc4df23880bcade8806deac"
+  },
+  "gerado_com": {
+    "repositorio": "https://github.com/Felipe-Silva7/inovacar-car-lake-aberto",
+    "commit": "498b00742271382470ed8013e0dd6a3eff47c3fc"
+  },
+  "particao": {
+    "arquivo": "piripiri-area-imovel.parquet",
+    "bytes": 481345,
+    "sha256": "f7c7bb0fee35a42ca7c6539873b8ce1c0e43725ab1f11e765a0d496573d93bd3",
+    "registros": 2189,
+    "compressao": "ZSTD",
+    "esquema": [
+      {
+        "nome": "codigo_car",
+        "tipo": "string"
+      },
+      {
+        "nome": "uf",
+        "tipo": "string"
+      },
+      {
+        "nome": "municipio",
+        "tipo": "string"
+      },
+      {
+        "nome": "area_ha",
+        "tipo": "double"
+      },
+      {
+        "nome": "categoria",
+        "tipo": "string"
+      },
+      {
+        "nome": "versao",
+        "tipo": "string"
+      },
+      {
+        "nome": "geometry",
+        "tipo": "binary (WKB)"
+      },
+      {
+        "nome": "bbox",
+        "tipo": "struct (xmin, ymin, xmax, ymax)"
+      }
+    ],
+    "geo": {
+      "version": "1.1.0",
+      "primary_column": "geometry",
+      "columns": {
+        "geometry": {
+          "encoding": "WKB",
+          "geometry_types": [
+            "MultiPolygon"
+          ],
+          "bbox": [
+            -42.0208842325089,
+            -4.567960260224,
+            -41.4890206716764,
+            -4.15340079300832
+          ],
+          "covering": {
+            "bbox": {
+              "xmin": [
+                "bbox",
+                "xmin"
+              ],
+              "ymin": [
+                "bbox",
+                "ymin"
+              ],
+              "xmax": [
+                "bbox",
+                "xmax"
+              ],
+              "ymax": [
+                "bbox",
+                "ymax"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "cenario": {
+    "filtro": "area_ha > 100",
+    "colunas": [
+      "codigo_car",
+      "municipio",
+      "area_ha",
+      "geometry"
+    ],
+    "registros_esperados": 261
+  }
+}
